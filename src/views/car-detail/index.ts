@@ -1,0 +1,1 @@
+export { CarDetailView } from './ui/CarDetailView';
