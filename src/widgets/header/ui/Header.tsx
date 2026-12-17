@@ -96,7 +96,7 @@ export function Header() {
                 )}
               </Link>
 
-              <Link href="/catalog" className="relative p-1.5 text-gray-600 hover:text-[#CA0100] transition">
+              <Link href="/compare" className="relative p-1.5 text-gray-600 hover:text-[#CA0100] transition">
                 <BarChart2 className="w-5 h-5" />
                 {compare.length > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gray-900 text-white text-[10px] font-bold flex items-center justify-center">
