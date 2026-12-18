@@ -83,7 +83,7 @@ export function Header() {
               <Link href="/catalog" className="hover:text-[#CA0100] transition shrink-0">Каталог авто</Link>
               <Link href="/catalog?used=true" className="hover:text-[#CA0100] transition shrink-0">Авто с пробегом</Link>
               <Link href="/credit" className="hover:text-[#CA0100] transition shrink-0">Кредит и рассрочка</Link>
-              <Link href="/#promo" className="hidden sm:inline hover:text-[#CA0100] transition shrink-0">Спецпредложения</Link>
+              <Link href="/offers" className="hidden sm:inline hover:text-[#CA0100] transition shrink-0">Спецпредложения</Link>
             </nav>
 
             <div className="flex items-center gap-3 shrink-0">
