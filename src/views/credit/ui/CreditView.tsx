@@ -2,7 +2,8 @@
 
 import { useState, useMemo } from 'react';
 import { CheckCircle2, Percent, RefreshCw, ShieldCheck, Car as CarIcon } from 'lucide-react';
-import { CARS_DATA } from '@/entities/car';
+import { CARS_DATA, saveBookingRecord } from '@/entities/car';
+
 
 export function CreditView() {
   const [selectedCarId, setSelectedCarId] = useState(CARS_DATA[0].id);
@@ -32,9 +33,15 @@ export function CreditView() {
     return Math.round((principal * rate) / (1 - Math.pow(1 + rate, -months)));
   }, [effectivePrice, downPayment, months, program]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!phone.trim()) return;
+    saveBookingRecord({
+      type: 'Автокредит / Trade-in',
+      title: selectedCar.title,
+      details: `Срок: ${months} мес. • Взнос: ${downPayment.toLocaleString('ru-RU')} ₽ • Тел: ${phone}`,
+      priceText: `${monthlyPayment.toLocaleString('ru-RU')} ₽ / мес`,
+    });
     alert(
       `Заявка на ${selectedCar.title} (${monthlyPayment.toLocaleString('ru-RU')} ₽/мес) принята! Менеджер перезвонит на ${phone} через 5 минут.`,
     );

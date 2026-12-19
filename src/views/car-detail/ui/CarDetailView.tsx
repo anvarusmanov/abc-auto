@@ -14,7 +14,7 @@ import {
   Settings,
   X,
 } from "lucide-react";
-import { CARS_DATA, useCarStore } from "@/entities/car";
+import { CARS_DATA, useCarStore, saveBookingRecord } from '@/entities/car'
 
 const TRIMS = [
   {
@@ -40,6 +40,7 @@ const COLORS = [
   { name: "Красный кармин", hex: "#CA0100" },
   { name: "Серебристый титан", hex: "#94A3B8" },
 ];
+
 
 export function CarDetailView({ carId }: { carId: string }) {
   const car = CARS_DATA.find((c) => c.id === carId);
@@ -316,10 +317,16 @@ export function CarDetailView({ carId }: { carId: string }) {
               </p>
             </div>
 
-            <form
+                       <form
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!phone.trim()) return;
+                saveBookingRecord({
+                  type: "Бронь авто",
+                  title: `${car.title} (${selectedTrim.name})`,
+                  details: `Цвет: ${selectedColor.name} • Тел: ${phone}`,
+                  priceText: `${finalPrice.toLocaleString("ru-RU")} ₽`,
+                });
                 alert(
                   `Автомобиль забронирован на 24 часа! Менеджер позвонит на ${phone}.`,
                 );
@@ -328,6 +335,7 @@ export function CarDetailView({ carId }: { carId: string }) {
               }}
               className="space-y-3"
             >
+
               <input
                 type="tel"
                 required

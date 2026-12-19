@@ -12,7 +12,8 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { Car, CARS_DATA, useCarStore } from "@/entities/car";
+import { Car, CARS_DATA, useCarStore, saveBookingRecord } from '@/entities/car';
+
 
 const BRANDS = [
   "Все",
@@ -368,18 +369,23 @@ export function CatalogView() {
             <p className="text-sm font-bold text-gray-900">
               {reserveCar.title}
             </p>
-            <form
+                        <form
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!reservePhone.trim()) return;
-                alert(
-                  `Автомобиль «${reserveCar.title}» забронирован! Менеджер позвонит на ${reservePhone}.`,
-                );
+                saveBookingRecord({
+                  type: 'Бронь авто',
+                  title: reserveCar.title,
+                  details: `Резерв онлайн • Тел: ${reservePhone}`,
+                  priceText: `от ${reserveCar.price.toLocaleString('ru-RU')} ₽`,
+                });
+                alert(`Автомобиль «${reserveCar.title}» забронирован! Менеджер позвонит на ${reservePhone}.`);
                 setReserveCar(null);
-                setReservePhone("");
+                setReservePhone('');
               }}
               className="space-y-3"
             >
+
               <input
                 type="tel"
                 required

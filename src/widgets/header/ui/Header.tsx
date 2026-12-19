@@ -1,29 +1,30 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Phone, Heart, BarChart2, Search, MapPin, Clock, X } from 'lucide-react';
-import { useCarStore } from '@/entities/car';
+import { useState } from "react";
+import Link from "next/link";
+import { Phone, Heart, BarChart2, Search, MapPin, Clock, X, User } from 'lucide-react';
+import { useCarStore } from "@/entities/car";
 
 export function Header() {
   const { favorites, compare } = useCarStore();
   const [isCallbackOpen, setIsCallbackOpen] = useState(false);
-  const [phone, setPhone] = useState('');
-  const [name, setName] = useState('');
+  const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
 
   const handleCallback = (e: React.FormEvent) => {
     e.preventDefault();
     if (!phone.trim()) return;
-    alert(`Спасибо, ${name || 'клиент'}! Менеджер автосалона ABC Auto перезвонит на ${phone} через 2 минуты.`);
+    alert(
+      `Спасибо, ${name || "клиент"}! Менеджер автосалона ABC Auto перезвонит на ${phone} через 2 минуты.`,
+    );
     setIsCallbackOpen(false);
-    setPhone('');
-    setName('');
+    setPhone("");
+    setName("");
   };
 
   return (
     <>
       <header className="sticky top-0 z-40 bg-white border-b border-gray-200 shadow-2xs">
-        {/* Верхняя серая полоса */}
         <div className="bg-[#F4F5F6] text-[11px] text-gray-500 border-b border-gray-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between">
             <span className="flex items-center gap-1.5">
@@ -36,8 +37,6 @@ export function Header() {
             </span>
           </div>
         </div>
-
-        {/* Основной ряд шапки */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2.5">
@@ -48,7 +47,9 @@ export function Header() {
                 <span className="text-xl font-black tracking-tight text-gray-900 block leading-none">
                   ABC <span className="text-[#CA0100]">AUTO</span>
                 </span>
-                <span className="text-[10px] font-semibold text-gray-400">Официальный дилер</span>
+                <span className="text-[10px] font-semibold text-gray-400">
+                  Официальный дилер
+                </span>
               </div>
             </Link>
 
@@ -59,11 +60,16 @@ export function Header() {
 
           <div className="flex items-center gap-4">
             <div className="hidden md:block text-right">
-              <a href="tel:+78005519431" className="text-base font-extrabold text-gray-900 hover:text-[#CA0100] flex items-center gap-1.5">
+              <a
+                href="tel:+78005519431"
+                className="text-base font-extrabold text-gray-900 hover:text-[#CA0100] flex items-center gap-1.5"
+              >
                 <Phone className="w-4 h-4 text-[#CA0100]" />
                 +7 (800) 551-94-31
               </a>
-              <span className="text-[11px] text-gray-400 block">+7 (495) 292-18-67</span>
+              <span className="text-[11px] text-gray-400 block">
+                +7 (495) 292-18-67
+              </span>
             </div>
 
             <button
@@ -76,18 +82,40 @@ export function Header() {
           </div>
         </div>
 
-        {/* Нижнее навигационное меню */}
         <div className="border-t border-gray-100 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-11 flex items-center justify-between text-xs font-bold uppercase tracking-wide text-gray-800">
             <nav className="flex items-center gap-6 overflow-x-auto">
-              <Link href="/catalog" className="hover:text-[#CA0100] transition shrink-0">Каталог авто</Link>
-              <Link href="/catalog?used=true" className="hover:text-[#CA0100] transition shrink-0">Авто с пробегом</Link>
-              <Link href="/credit" className="hover:text-[#CA0100] transition shrink-0">Кредит и рассрочка</Link>
-              <Link href="/offers" className="hidden sm:inline hover:text-[#CA0100] transition shrink-0">Спецпредложения</Link>
+              <Link
+                href="/catalog"
+                className="hover:text-[#CA0100] transition shrink-0"
+              >
+                Каталог авто
+              </Link>
+              <Link
+                href="/catalog?used=true"
+                className="hover:text-[#CA0100] transition shrink-0"
+              >
+                Авто с пробегом
+              </Link>
+              <Link
+                href="/credit"
+                className="hover:text-[#CA0100] transition shrink-0"
+              >
+                Кредит и рассрочка
+              </Link>
+              <Link
+                href="/offers"
+                className="hidden sm:inline hover:text-[#CA0100] transition shrink-0"
+              >
+                Спецпредложения
+              </Link>
             </nav>
 
             <div className="flex items-center gap-3 shrink-0">
-              <Link href="/favorites" className="relative p-1.5 text-gray-600 hover:text-[#CA0100] transition">
+              <Link
+                href="/favorites"
+                className="relative p-1.5 text-gray-600 hover:text-[#CA0100] transition"
+              >
                 <Heart className="w-5 h-5" />
                 {favorites.length > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#CA0100] text-white text-[10px] font-bold flex items-center justify-center">
@@ -96,7 +124,18 @@ export function Header() {
                 )}
               </Link>
 
-              <Link href="/compare" className="relative p-1.5 text-gray-600 hover:text-[#CA0100] transition">
+              <Link
+                href="/profile"
+                aria-label="Личный кабинет"
+                className="p-1.5 text-gray-600 hover:text-[#CA0100] transition"
+              >
+                <User className="w-5 h-5" />
+              </Link>
+
+              <Link
+                href="/compare"
+                className="relative p-1.5 text-gray-600 hover:text-[#CA0100] transition"
+              >
                 <BarChart2 className="w-5 h-5" />
                 {compare.length > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gray-900 text-white text-[10px] font-bold flex items-center justify-center">
@@ -105,20 +144,23 @@ export function Header() {
                 )}
               </Link>
 
-              <Link href="/catalog" className="p-1.5 text-gray-600 hover:text-[#CA0100] transition">
+              <Link
+                href="/catalog"
+                className="p-1.5 text-gray-600 hover:text-[#CA0100] transition"
+              >
                 <Search className="w-5 h-5" />
               </Link>
             </div>
           </div>
         </div>
       </header>
-
-      {/* Модальное окно "Обратный звонок" */}
       {isCallbackOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-extrabold text-gray-900">Заказать обратный звонок</h3>
+              <h3 className="text-lg font-extrabold text-gray-900">
+                Заказать обратный звонок
+              </h3>
               <button
                 type="button"
                 onClick={() => setIsCallbackOpen(false)}
@@ -128,7 +170,8 @@ export function Header() {
               </button>
             </div>
             <p className="text-xs text-gray-500">
-              Оставьте ваш номер — менеджер автосалона ABC Auto подберёт авто и рассчитает скидку по Trade-in.
+              Оставьте ваш номер — менеджер автосалона ABC Auto подберёт авто и
+              рассчитает скидку по Trade-in.
             </p>
             <form onSubmit={handleCallback} className="space-y-3">
               <input

@@ -1,8 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { Gift, ShieldCheck, Percent, Sparkles, CheckCircle2, X } from 'lucide-react';
+import { useState } from "react";
+import Link from "next/link";
+import {
+  Gift,
+  ShieldCheck,
+  Percent,
+  Sparkles,
+  CheckCircle2,
+  X,
+} from "lucide-react";
+import { saveBookingRecord } from "@/entities/car";
 
 interface Offer {
   id: string;
@@ -15,51 +23,77 @@ interface Offer {
 
 const OFFERS: Offer[] = [
   {
-    id: '1',
-    badge: 'Хит продаж',
-    title: 'Госпрограмма «Семейный автомобиль»',
-    discount: 'Выгода 20%',
-    description: 'Специальная субсидия от государства при покупке нового автомобиля с ПТС в кредит.',
-    perks: ['Скидка 20% от стоимости авто', 'Ставка от 4.9% годовых', 'Одобрение по 2 документам'],
+    id: "1",
+    badge: "Хит продаж",
+    title: "Госпрограмма «Семейный автомобиль»",
+    discount: "Выгода 20%",
+    description:
+      "Специальная субсидия от государства при покупке нового автомобиля с ПТС в кредит.",
+    perks: [
+      "Скидка 20% от стоимости авто",
+      "Ставка от 4.9% годовых",
+      "Одобрение по 2 документам",
+    ],
   },
   {
-    id: '2',
-    badge: 'Trade-in',
-    title: 'Обмен старого авто с максимальной выгодой',
-    discount: 'До 250 000 ₽',
-    description: 'Примем ваш автомобиль любого года и марки в счёт первого взноса за 1 час.',
-    perks: ['Бесплатная оценка и диагностика', 'Дополнительная скидка 250 000 ₽', 'Юридическая чистота сделки'],
+    id: "2",
+    badge: "Trade-in",
+    title: "Обмен старого авто с максимальной выгодой",
+    discount: "До 250 000 ₽",
+    description:
+      "Примем ваш автомобиль любого года и марки в счёт первого взноса за 1 час.",
+    perks: [
+      "Бесплатная оценка и диагностика",
+      "Дополнительная скидка 250 000 ₽",
+      "Юридическая чистота сделки",
+    ],
   },
   {
-    id: '3',
-    badge: 'Подарки',
-    title: 'Зимний пакет: КАСКО + Резина в подарок',
-    discount: 'Подарок на 120 000 ₽',
-    description: 'При покупке любого кроссовера или седана в наличии до конца декабря.',
-    perks: ['Комплект зимней шипованной резины', 'Полис КАСКО на 1 год', 'Защита картера и коврики'],
+    id: "3",
+    badge: "Подарки",
+    title: "Зимний пакет: КАСКО + Резина в подарок",
+    discount: "Подарок на 120 000 ₽",
+    description:
+      "При покупке любого кроссовера или седана в наличии до конца декабря.",
+    perks: [
+      "Комплект зимней шипованной резины",
+      "Полис КАСКО на 1 год",
+      "Защита картера и коврики",
+    ],
   },
   {
-    id: '4',
-    badge: 'Для такси и бизнеса',
-    title: 'Такси в кредит без первоначального взноса',
-    discount: '0 ₽ взнос',
-    description: 'Быстрый старт работы: оклейка по ГОСТу, лицензия и страховка в день обращения.',
-    perks: ['Платёж от 18 900 ₽ / мес', 'Выдача авто в день заявки', 'Помощь с оформлением лицензии'],
+    id: "4",
+    badge: "Для такси и бизнеса",
+    title: "Такси в кредит без первоначального взноса",
+    discount: "0 ₽ взнос",
+    description:
+      "Быстрый старт работы: оклейка по ГОСТу, лицензия и страховка в день обращения.",
+    perks: [
+      "Платёж от 18 900 ₽ / мес",
+      "Выдача авто в день заявки",
+      "Помощь с оформлением лицензии",
+    ],
   },
 ];
 
 export function OffersView() {
   const [selectedOffer, setSelectedOffer] = useState<Offer | null>(null);
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState("");
 
   const handleActivate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedOffer || !phone.trim()) return;
+    saveBookingRecord({
+      type: "Спецпредложение",
+      title: selectedOffer.title,
+      details: `Закреплено за номером ${phone}`,
+      priceText: selectedOffer.discount,
+    });
     alert(
       `Акция «${selectedOffer.title}» закреплена за номером ${phone}! Менеджер свяжется с вами в течение 5 минут.`,
     );
     setSelectedOffer(null);
-    setPhone('');
+    setPhone("");
   };
 
   return (
@@ -67,11 +101,15 @@ export function OffersView() {
       {/* Баннер */}
       <div className="rounded-3xl bg-gradient-to-r from-[#1C1C1C] via-gray-900 to-[#CA0100] text-white p-8 sm:p-10 space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5 text-red-300" /> Актуально в декабре 2026
+          <Sparkles className="w-3.5 h-3.5 text-red-300" /> Актуально в декабре
+          2026
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black">Спецпредложения и акции ABC AUTO</h1>
+        <h1 className="text-3xl sm:text-4xl font-black">
+          Спецпредложения и акции ABC AUTO
+        </h1>
         <p className="text-sm text-gray-200 max-w-2xl">
-          Суммируйте выгоду по программе Trade-in, госсубсидии и подаркам от автосалона при бронировании онлайн.
+          Суммируйте выгоду по программе Trade-in, госсубсидии и подаркам от
+          автосалона при бронировании онлайн.
         </p>
       </div>
 
@@ -93,13 +131,20 @@ export function OffersView() {
               </div>
 
               <div>
-                <h2 className="text-xl font-black text-gray-900">{offer.title}</h2>
-                <p className="text-xs text-gray-500 mt-2 leading-relaxed">{offer.description}</p>
+                <h2 className="text-xl font-black text-gray-900">
+                  {offer.title}
+                </h2>
+                <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                  {offer.description}
+                </p>
               </div>
 
               <ul className="space-y-2 pt-2 border-t border-gray-100">
                 {offer.perks.map((perk) => (
-                  <li key={perk} className="flex items-center gap-2 text-xs font-bold text-gray-700">
+                  <li
+                    key={perk}
+                    className="flex items-center gap-2 text-xs font-bold text-gray-700"
+                  >
                     <CheckCircle2 className="w-4 h-4 text-[#CA0100] shrink-0" />
                     <span>{perk}</span>
                   </li>
@@ -131,7 +176,9 @@ export function OffersView() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-extrabold text-gray-900">Активация спецпредложения</h3>
+              <h3 className="text-lg font-extrabold text-gray-900">
+                Активация спецпредложения
+              </h3>
               <button
                 type="button"
                 onClick={() => setSelectedOffer(null)}
@@ -142,8 +189,12 @@ export function OffersView() {
             </div>
 
             <div className="p-3.5 rounded-2xl bg-gray-50 space-y-1">
-              <p className="text-sm font-extrabold text-gray-900">{selectedOffer.title}</p>
-              <p className="text-base font-black text-[#CA0100]">{selectedOffer.discount}</p>
+              <p className="text-sm font-extrabold text-gray-900">
+                {selectedOffer.title}
+              </p>
+              <p className="text-base font-black text-[#CA0100]">
+                {selectedOffer.discount}
+              </p>
             </div>
 
             <form onSubmit={handleActivate} className="space-y-3">

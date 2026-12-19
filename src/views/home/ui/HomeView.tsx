@@ -13,7 +13,7 @@ import {
   X,
   Star,
 } from 'lucide-react';
-import { Car, CARS_DATA, useCarStore } from '@/entities/car';
+import { Car, CARS_DATA, useCarStore, saveBookingRecord } from '@/entities/car';
 
 const BRANDS = ['Все', 'Kia', 'Hyundai', 'Toyota', 'Skoda', 'BMW', 'Mercedes-Benz'];
 const BODY_TYPES = ['Любой кузов', 'Седан', 'Кроссовер', 'Хэтчбек'];
@@ -59,9 +59,15 @@ export function HomeView() {
     return Math.round(payment);
   }, [loanAmount, loanMonths, downPayment]);
 
-  const handleReserveSubmit = (e: React.FormEvent) => {
+    const handleReserveSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!reserveCar || !reservePhone.trim()) return;
+    saveBookingRecord({
+      type: 'Бронь авто',
+      title: reserveCar.title,
+      details: `Резерв онлайн • Тел: ${reservePhone}`,
+      priceText: `от ${reserveCar.price.toLocaleString('ru-RU')} ₽`,
+    });
     alert(`Автомобиль «${reserveCar.title}» забронирован на 24 часа! Менеджер позвонит на ${reservePhone}.`);
     setReserveCar(null);
     setReservePhone('');
